@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Aviators Club</title>
+
+<!-- FONTS & ICONS -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0a0a0a;
+  --card: #111;
+  --text: #ffffff;
+  --sub: #d6d6d6;
+  --accent: #e8e0d9; /* cream */
+  --fade: #ffffff15;
+}
+
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+  width: 100%;
+  padding: 20px 40px;
+  position: fixed;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #00000060;
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+header h1 {
+  font-size: 22px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+header nav a {
+  margin-left: 25px;
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--sub);
+  transition: .3s;
+}
+
+header nav a:hover {
+  color: var(--accent);
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  background: url('your-hero-bg.jpg') center/cover no-repeat;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  max-width: 580px;
+  animation: fadeUp 1.1s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.hero h2 {
+  font-size: 64px;
+  line-height: 1;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--sub);
+  margin-bottom: 35px;
+}
+
+.btn {
+  padding: 12px 26px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+/* SECTION TITLES */
+.section {
+  padding: 120px 40px 60px;
+}
+
+.section h3 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+/* MOCKUP FEATURE SECTION */
+.mockup-section {
+  padding: 80px 40px;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.mockup-section img {
+  width: 360px;
+  border-radius: 16px;
+  background: var(--card);
+  padding: 20px;
+  animation: fadeIn 1s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PRODUCT GRID */
+.products {
+  padding: 40px 0 120px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: var(--card);
+  padding: 15px;
+  border-radius: 14px;
+  transition: .25s;
+  animation: fadeIn .8s ease both;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background: #161616;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  background: #000;
+  margin-bottom: 12px;
+}
+
+.card h4 {
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.card p {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+/* ABOUT */
+.about {
+  padding: 100px 40px;
+  margin-top: 60px;
+  background: #111;
+  border-radius: 20px;
+}
+
+.about p {
+  max-width: 700px;
+  line-height: 1.7;
+  font-size: 17px;
+  color: var(--sub);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--sub);
+  border-top: 1px solid #1a1a1a;
+  margin-top: 80px;
+}
+
+/* MOBILE */
+@media(max-width: 600px){
+  header { padding: 15px 20px; }
+  .hero h2 { font-size: 44px; }
+}
+/* ---------------- MOBILE FIXES ---------------- */
+@media (max-width: 768px) {
+
+  /* Hero section mobile */
+  .hero {
+    height: auto;
+    padding: 120px 25px 80px;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px !important;
+  }
+
+  .hero-text {
+    max-width: 100% !important;
+  }
+
+  .hero-text h2 {
+    font-size: 36px !important;
+    line-height: 1.1;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 10px 0 20px;
+  }
+
+  .hero-inner img {
+    width: 240px !important;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeIn .8s ease forwards;
+  }
+
+  header {
+    padding: 15px 20px !important;
+  }
+
+  header h1 {
+    font-size: 16px !important;
+  }
+
+  header img {
+    width: 26px !important;
+  }
+
+}
+/* --- hamburger button hidden on desktop --- */
+.hamburger {
+  display: none;
+  cursor: pointer;
+}
+
+/* --- mobile menu hidden by default --- */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  position: fixed;
+  top: 65px;
+  right: 0;
+  width: 100%;
+  background: #0d0d0d;
+  padding: 25px 0;
+  text-align: center;
+  gap: 20px;
+  border-top: 1px solid #1a1a1a;
+  z-index: 999;
+}
+
+.mobile-menu a {
+  color: #d6d6d6;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+/* --- mobile styles --- */
+@media (max-width: 768px) {
+
+  /* shrink logo + brand */
+  header h1 {
+    font-size: 16px;
+  }
+
+  header h1 img {
+    width: 30px;
+  }
+
+  /* hide desktop nav */
+  .desktop-nav {
+    display: none;
+  }
+
+  /* show hamburger */
+  .hamburger {
+    display: block;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+  <!-- LOGO + BRAND NAME -->
+  <h1 style="display:flex;align-items:center;gap:10px;">
+    <img src="images/removebglogo.png" 
+         alt="logo"
+         style="width:38px;opacity:0.85;">
+    THE AVIATORS CLUB
+  </h1>
+
+  <!-- DESKTOP NAV -->
+  <nav class="desktop-nav">
+    <a href="#drops">Drops</a>
+    <a href="#mockups">Mockups</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <!-- HAMBURGER ICON (shown on mobile) -->
+  <div class="hamburger" onclick="toggleMenu()">
+    <i class="ri-menu-line" style="font-size:28px;color:white;"></i>
+  </div>
+
+</header>
+
+<!-- MOBILE MENU (hidden by default) -->
+<div id="mobileMenu" class="mobile-menu">
+  <a href="#drops" onclick="toggleMenu()">Drops</a>
+  <a href="#mockups" onclick="toggleMenu()">Mockups</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+</div>
+
+
+<!-- HERO -->
+<section class="hero">
+<section class="hero">
+
+  <div class="hero-inner" style="
+      position:relative;
+      z-index:5;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      width:100%;
+      gap:40px;
+      flex-wrap:wrap;
+  ">
+
+    <!-- LEFT SIDE — TEXT -->
+    <div class="hero-text" style="max-width:520px;flex:1;min-width:260px;">
+      <h2>Streetwear<br>for the Sky</h2>
+
+      <p style="margin:20px 0;color:#d6d6d6;">
+        Premium aviation-inspired clothing built for pilots, dreamers, 
+        and anyone who lives above the clouds.
+      </p>
+
+      <a class="btn" href="#drops">Shop The Drop</a>
+    </div>
+
+    <!-- RIGHT SIDE — ILLUSTRATION -->
+    <img 
+      src="images/removebglogo.png" 
+      alt="hero plane"
+      style="
+        width:380px;
+        opacity:0;
+        animation:fadeIn .9s ease forwards;
+        flex:1;
+        min-width:260px;
+      "
+    >
+
+  </div>
+
+</section>
+
+
+</section>
+
+<!-- MOCKUPS SECTION -->
+<section class="section" id="mockups">
+  <h3>Featured Designs</h3>
+
+  <div class="mockup-section">
+    <!-- Fighter Jet Design -->
+    <img src="images/illu1.png" alt="fighter jet design">
+
+    <!-- Boeing 777 Design -->
+    <img src="images/mockup1.png" alt="boeing 777 design">
+
+    <!-- Logo (optional) -->
+    <img src="images/mu5.png" alt="brand logo">
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="drops">
+  <h3>Latest Drop</h3>
+
+  <div class="products">
+
+    <div class="card">
+      <img src="images/mu2.png" alt="product">
+      <h4>Boeing 777 Tee</h4>
+      <p>Oversized fit — premium cotton</p>
+    </div>
+
+    <div class="card">
+      <img src="images/mu3.png" alt="product">
+      <h4>Fighter Jet Design</h4>
+      <p>Vintage wash — screen printed</p>
+    </div>
+
+    <div class="card">
+      <img src="images/mu4.png" alt="product">
+      <h4>Fighter Jet Design</h4>
+      <p>Cream on black — signature drop</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <h3>Our Story</h3>
+  <p>
+    The Aviators Club was built for those who live with altitude in their blood — pilots, engineers,
+    aircrew, and sky-driven dreamers. Our clothing fuses aviation discipline with streetwear aesthetics.  
+    Each design is crafted with precision, symmetry, and the spirit of flight.
+  </p>
+</section>
+
+<footer>
+  © 2025 The Aviators Club — All Rights Reserved
+</footer>
+
+<!-- LIGHT ANIMATION JS -->
+<script>
+document.querySelectorAll('.card, .mockup-section img').forEach(el => {
+  el.style.opacity = 0;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.style.transition = "1s";
+        entry.target.style.opacity = 1;
+      }
+    });
+  });
+  observer.observe(el);
+});
+</script>
+<script>
+function toggleMenu() {
+  const menu = document.getElementById("mobileMenu");
+  if (menu.style.display === "flex") {
+    menu.style.display = "none";
+  } else {
+    menu.style.display = "flex";
+  }
+}
+</script>
+
+</body>
+</html>
